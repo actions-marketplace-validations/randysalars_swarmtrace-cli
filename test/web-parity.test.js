@@ -22,7 +22,7 @@ test('web/index.html and web/404.html have zero external asset tags and zero inl
   for (const name of ['index.html', '404.html']) {
     const html = fs.readFileSync(path.join(WEB_DIR, name), 'utf8');
     assert.doesNotMatch(html, /<script[^>]+src=["']https?:\/\//i, `${name} must not load external scripts`);
-    assert.doesNotMatch(html, /<link[^>]+href=["']https?:\/\//i, `${name} must not load external stylesheets or fonts`);
+    assert.doesNotMatch(html, /<link(?![^>]*\brel=["']canonical["'])[^>]+href=["']https?:\/\//i, `${name} must not load external stylesheets or fonts`);
     assert.doesNotMatch(html, /\son[a-z]+\s*=/i, `${name} must not contain inline event handlers`);
   }
   const indexHtml = fs.readFileSync(path.join(WEB_DIR, 'index.html'), 'utf8');

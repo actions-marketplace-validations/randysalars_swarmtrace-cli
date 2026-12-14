@@ -946,7 +946,7 @@ function finalizeEvents(rawEvents) {
       type: redactSecrets(String(ev.type || 'event')),
       toolName: safeToolName,
       redactedArgs: ev.redactedArgs ?? null,
-      argsFingerprint: computeFingerprint(safeToolName, ev.redactedArgs ?? null),
+      argsFingerprint: safeToolName ? computeFingerprint(safeToolName, ev.redactedArgs ?? null) : null,
       ok: Boolean(ev.ok),
       error: ev.error ? redactSecrets(String(ev.error)) : null,
       durationMs: toNonNegNumber(ev.durationMs, 0),

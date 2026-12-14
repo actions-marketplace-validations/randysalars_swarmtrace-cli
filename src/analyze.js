@@ -245,11 +245,17 @@ export function analyzeTrace(normalizedTrace, options = {}) {
 
   const toolMap = new Map();
   const agentMap = new Map();
+  const pricingCache = new Map();
   const analyzedEvents = [];
 
   for (const ev of traceEvents) {
     const model = ev.model || defaultModel;
-    const pricing = resolveModelPricing(model, customPriceMap);
+    const pricingKey = typeof model === 'string' ? model : '';
+    let pricing = pricingCache.get(pricingKey);
+    if (!pricing) {
+      pricing = resolveModelPricing(model, customPriceMap);
+      pricingCache.set(pricingKey, pricing);
+    }
     const costUsd = computeEventCost(ev, pricing);
     totalCostUsd += costUsd;
 
@@ -434,11 +440,12 @@ export function analyzeTrace(normalizedTrace, options = {}) {
       if (streak.length > (toolMaxFailStreak.get(tName) || 0)) {
         toolMaxFailStreak.set(tName, streak.length);
       }
-      if (streak.length >= 3) {
+      if (streak.length === 3) {
         thrashTools.add(tName);
-        for (const retryEv of streak.slice(1)) {
-          thrashRetryEvents.set(retryEv.seq, retryEv);
-        }
+        thrashRetryEvents.set(streak[1].seq, streak[1]);
+        thrashRetryEvents.set(ev.seq, ev);
+      } else if (streak.length > 3) {
+        thrashRetryEvents.set(ev.seq, ev);
       }
     } else {
       toolConsecFailStreak.set(tName, []);

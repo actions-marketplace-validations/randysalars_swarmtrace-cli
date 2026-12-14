@@ -33,5 +33,9 @@
     "cost-analysis",
     "cli",
     "offline"
-  ]
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/randysalars/swarmtrace-cli.git"
+  }
 }

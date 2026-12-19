@@ -1,0 +1,18 @@
+# swarmtrace-cli
+
+> Zero-dependency AI agent & multi-agent swarm trace forensics, token-cost flamegraph, UC Berkeley MAST failure classifier, and deterministic JUnit CI eval runner.
+
+## Live Zero-Upload Workbench (CSP: connect-src 'none')
+- Branded Domain: https://swarmtrace.salars.net/
+- Workers Mirror: https://swarmtrace-audit.randy-232.workers.dev/
+- GitHub Repository (MIT): https://github.com/randysalars/swarmtrace-cli
+
+## Instant CLI Quickstart (Node >= 20, Zero Dependencies)
+- Inspect Claude Code / Codex / OpenTelemetry JSONL trace: `npx git+https://github.com/randysalars/swarmtrace-cli.git analyze trace.jsonl`
+- Run deterministic CI eval gate: `npx git+https://github.com/randysalars/swarmtrace-cli.git eval trace.jsonl --rules swarmtrace.eval.json --junit report.xml`
+
+## Companion Agent-Ops Suite
+- AgentOps Kit Hub: https://agentops.salars.net/llms.txt
+- AgentGate CLI: https://agentgate.salars.net/llms.txt
+- AgentGate Relay (Hosted Team $49/mo): https://relay.salars.net/llms.txt
+- MCPCheck CLI: https://mcpcheck.salars.net/llms.txt
